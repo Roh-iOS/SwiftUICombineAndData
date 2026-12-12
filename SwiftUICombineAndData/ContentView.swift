@@ -13,8 +13,7 @@ struct ContentView: View {
                     print("content Offset", contentOffset)
                     
                 }) {
-                    Text("Hello, world!")
-                        .padding()
+                    content
                 }
                 VisualEffectBlur(blurStyle: .systemMaterial)
                     .opacity(contentOffset < -16 ? 1 : 0)
@@ -29,6 +28,50 @@ struct ContentView: View {
            
         }
         .navigationViewStyle(StackNavigationViewStyle())
+    }
+    
+    var content: some View {
+        VStack {
+            VStack {
+                NavigationLink(destination: FAQView()) {
+                    MenuRow()
+                }
+                
+                divider
+                
+                NavigationLink(destination: PackagesView()) {
+                    MenuRow(title: "SwiftUI Packages", leftIcon: "square.stack.3d.up.fill")
+                }
+                
+                divider
+                
+                Link(destination: URL(string:"https://www.youtube.com/@AppleDeveloper")!, label: {
+                    MenuRow(title: "Youtube Channel", leftIcon: "play.rectangle.fill", rightIcon: "link")
+                })
+                
+            }
+            .padding(16)
+            .background(Color("Background 1"))
+            .background(VisualEffectBlur(blurStyle: .systemUltraThinMaterialDark))
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.white, lineWidth: 1).blendMode(.overlay))
+            .mask(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .padding(.top, 20)
+            
+            Text("Version 1.00")
+                .foregroundStyle(.white.opacity(0.7))
+                .padding(.top, 20)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 10)
+                .font(.footnote)
+        }
+        .foregroundStyle(.white)
+        .padding(.top, 20)
+        .padding(.horizontal, 20)
+        .padding(.bottom, 10)
+    }
+    
+    var divider: some View {
+        Divider().background { Color.white.blendMode(.overlay) }
     }
 }
 
